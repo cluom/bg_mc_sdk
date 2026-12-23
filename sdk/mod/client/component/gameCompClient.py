@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 
-from typing import Tuple
+from mod.common.utils.timer import CallLater
 from typing import Any
 from typing import List
 from mod.common.component.baseComponent import BaseComponent
-from mod.common.utils.timer import CallLater
+from typing import Tuple
 
 class GameComponentClient(BaseComponent):
     def ShowHealthBar(self, show):
@@ -277,6 +277,13 @@ class GameComponentClient(BaseComponent):
         # type: (str, str, float, bool, float, float) -> bool
         """
         判断起始对象是否可看见目标对象,基于对象的Head位置判断
+        """
+        pass
+
+    def CanSeeNew(self, fromId, targetId, viewRange=8.0, onlySolid=True, fov=None):
+        # type: (str, str, float, bool, float) -> bool
+        """
+        判断起始对象是否可看见目标对象,由引擎自动判定视野,基于对象的Head位置判断
         """
         pass
 

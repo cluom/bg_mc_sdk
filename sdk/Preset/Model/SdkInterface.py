@@ -71,7 +71,7 @@ from mod.common.component.baseComponent import BaseComponent
 from mod.server.component.itemBannedCompServer import ItemBannedCompServer
 from mod.server.component.breathCompServer import BreathCompServer
 from mod.server.component.controlAiCompServer import ControlAiCompServer
-from mod.client.component.engineTypeCompClient import EngineTypeComponentClient
+from mod.client.component.blockStateCompClient import BlockStateComponentClient
 from mod.client.component.chunkSourceCompClient import ChunkSourceCompClient
 from mod.client.component.healthCompClient import HealthComponentClient
 from mod.client.component.audioCustomCompClient import AudioCustomComponentClient
@@ -101,6 +101,7 @@ from mod.client.component.deviceCompClient import DeviceCompClient
 from mod.server.component.entityEventCompServer import EntityEventComponentServer
 from mod.server.component.playerCompServer import PlayerCompServer
 from mod.server.component.blockEntityExDataCompServer import BlockEntityExDataCompServer
+from mod.client.component.engineTypeCompClient import EngineTypeComponentClient
 from mod.client.component.operationCompClient import OperationCompClient
 from mod.client.component.modAttrCompClient import ModAttrComponentClient
 from mod.server.component.featureCompServer import FeatureCompServer
@@ -550,7 +551,7 @@ class SdkInterface():
         pass
 
     def CreateBlockStateComponent(self, entityId):
-        # type: (Union[str,int]) -> BlockStateComponentServer
+        # type: (Union[str,int]) -> Union[BlockStateComponentServer,BlockStateComponentClient]
         """
         创建blockState组件
         """

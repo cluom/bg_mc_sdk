@@ -18,7 +18,7 @@ from mod.client.component.effectCompClient import EffectComponentClient
 from mod.client.component.particleEntityBindComp import ParticleEntityBindComp
 from mod.client.component.virtualWorldCompClient import VirtualWorldCompClient
 from mod.client.component.cameraCompClient import CameraComponentClient
-from mod.client.component.engineTypeCompClient import EngineTypeComponentClient
+from mod.client.component.blockStateCompClient import BlockStateComponentClient
 from mod.client.component.frameAniControlComp import FrameAniControlComp
 from mod.client.component.actorMotionCompClient import ActorMotionComponentClient
 from mod.client.component.frameAniSkeletonBindComp import FrameAniSkeletonBindComp
@@ -30,7 +30,7 @@ from mod.client.component.posCompClient import PosComponentClient
 from mod.client.component.biomeCompClient import BiomeCompClient
 from mod.client.component.neteaseShopCompClient import NeteaseShopCompClient
 from mod.client.component.blockCompClient import BlockCompClient
-from mod.client.component.blockInfoCompClient import BlockInfoComponentClient
+from mod.client.component.fishingLineCompClient import FishingLineCompClient
 from mod.client.component.engineEffectBindControlComp import EngineEffectBindControlComp
 from mod.client.component.recipeCompClient import RecipeCompClient
 from mod.client.component.blockUseEventWhiteListCompClient import BlockUseEventWhiteListComponentClient
@@ -42,7 +42,7 @@ from mod.client.component.neteaseWindowCompClient import NeteaseWindowCompClient
 from mod.client.component.configCompClient import ConfigCompClient
 from mod.client.component.playerCompClient import PlayerCompClient
 from mod.client.component.fogCompClient import FogCompClient
-from mod.client.component.fishingLineCompClient import FishingLineCompClient
+from mod.client.component.blockInfoCompClient import BlockInfoComponentClient
 from mod.client.component.particleTransComp import ParticleTransComp
 from mod.client.component.textBoardCompClient import TextBoardComponentClient
 from mod.client.component.postProcessControlComp import PostProcessComponent
@@ -50,6 +50,7 @@ from mod.client.component.auxValueCompClient import AuxValueComponentClient
 from mod.client.component.brightnessCompClient import BrightnessCompClient
 from mod.client.component.deviceCompClient import DeviceCompClient
 from mod.client.component.playerAnimCompClient import PlayerAnimCompClient
+from mod.client.component.engineTypeCompClient import EngineTypeComponentClient
 from mod.client.component.operationCompClient import OperationCompClient
 from mod.client.component.chunkSourceCompClient import ChunkSourceCompClient
 from mod.client.component.rotCompClient import RotComponentClient
@@ -130,6 +131,13 @@ class EngineCompFactoryClient():
         # type: (Union[str,int]) -> BlockInfoComponentClient
         """
         创建blockInfo组件
+        """
+        pass
+
+    def CreateBlockState(self, entityId):
+        # type: (Union[str,int]) -> BlockStateComponentClient
+        """
+        创建blockState组件
         """
         pass
 

@@ -6,6 +6,27 @@ from mod.common.component.baseComponent import BaseComponent
 from typing import Tuple
 
 class PhysxComponentServer(BaseComponent):
+    def SetPlayerSurfaceFriction(self, enabled, coefficient=0.5, maxStaticFrictionForce=1000000.0):
+        # type: (bool, float, float) -> bool
+        """
+        配置指定刚体的有限玩家表面联动，默认关闭，运行时配置不存档
+        """
+        pass
+
+    def SetMaxStaticFrictionForce(self, force):
+        # type: (float) -> bool
+        """
+        修改已开启刚体的玩家联动力上限，按对应权威Pose样本同步生效
+        """
+        pass
+
+    def GetPlayerSurfaceFriction(self):
+        # type: () -> Tuple[bool,float,float]
+        """
+        获取指定刚体的玩家联动配置
+        """
+        pass
+
     def ConnectPvd(self):
         # type: () -> bool
         """
@@ -111,6 +132,13 @@ class PhysxComponentServer(BaseComponent):
         """
         pass
 
+    def SetMassAndUpdateInertia(self, mass, massLocalPos=None):
+        # type: (float, Union[Tuple[float,float,float],None]) -> bool
+        """
+        设置自定义刚体的总质量，并根据模拟碰撞体的形状和分布重新计算质心与惯性张量
+        """
+        pass
+
     def SetRigidDynamicLockFlags(self, flag):
         # type: (int) -> bool
         """
@@ -118,8 +146,8 @@ class PhysxComponentServer(BaseComponent):
         """
         pass
 
-    def SetActorFlag(self, flag):
-        # type: (int) -> bool
+    def SetActorFlag(self, flag, val):
+        # type: (int, bool) -> bool
         """
         设置物理实体的行为开关
         """
@@ -279,17 +307,17 @@ class PhysxComponentServer(BaseComponent):
         """
         pass
 
-    def SetRemoteVisualSync(self, maxOptimizedDistance, maxDroppedTicks):
-        # type: (float, int) -> bool
+    def SetRemoteVisualSync(self, maxOptimizedDistance, maxDroppedTicks, params=None):
+        # type: (float, int, Union[dict,None]) -> bool
         """
-        设置该自定义 PhysX 刚体的远端位置与四元数同步降频参数，整个刚体的所有 shape/mesh 一并生效，仅服务端可调用。
+        供自定义 PhysX 刚体使用。设置该刚体的远端位置与四元数同步降频参数，普通实体及默认物理代理不支持；整个刚体的所有shape/mesh一并生效，仅服务端可调用。可选择纯距离降频，或根据刚体线速度、角速度自适应提高同步频率。
         """
         pass
 
     def ClearRemoteVisualSync(self):
         # type: () -> bool
         """
-        清除该自定义 PhysX 刚体的运行时远端同步配置，恢复实体定义的默认带宽优化行为，仅服务端可调用。
+        清除该自定义 PhysX 刚体通过SetRemoteVisualSync设置的运行时覆盖，恢复实体定义的默认带宽优化行为，仅服务端可调用。此操作不是强制全频同步；需要取消距离限频时应调用SetRemoteVisualSync(距离, 0)。
         """
         pass
 
@@ -429,7 +457,7 @@ class PhysxComponentServer(BaseComponent):
     def GetRevoluteJointVelocity(self, jointId):
         # type: (int) -> float
         """
-        获取铰链关节当前角速度。仅对RevoluteJoint有效
+        获取铰链两端刚体在读取瞬间的相对角速度大小，仅对RevoluteJoint有效；这是实际速度，不是电机目标速度，也不是一段时间内角度增量的平均速度
         """
         pass
 
