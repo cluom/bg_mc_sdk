@@ -292,20 +292,6 @@ class ModelComponentClient(BaseComponent):
         """
         pass
 
-    def ModifyMaterialUniforms(self, modelId, uniforms):
-        # type: (int, dict) -> bool
-        """
-        按名称设置当前骨骼模型实例的材质反射uniform，不影响共享材质的其他模型。
-        """
-        pass
-
-    def ClearMaterialUniforms(self, modelId):
-        # type: (int) -> bool
-        """
-        清除当前骨骼模型实例的全部反射uniform覆盖，恢复材质默认值。
-        """
-        pass
-
     def SetExtraUniformValue(self, modelId, uniformIndex, vec4data):
         # type: (int, int, Tuple[float,float,float,float]) -> bool
         """
